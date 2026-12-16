@@ -1,0 +1,25 @@
+{
+  "hotel-de-ville": {
+    "nom": "Hôtel de Ville",
+    "quaiChatelet": "STIF:StopPoint:Q:463061:",
+    "quaiRosny": "STIF:StopPoint:Q:21990:",
+    "correspondances": ["1"],
+    "sorties": [
+      "1 — Place de l'Hôtel de Ville",
+      "2 — Rue de Rivoli",
+      "3 — Rue du Renard / Centre Pompidou",
+      "4 — Rue de Lobau"
+    ]
+  },
+  "chatelet": {
+    "nom": "Châtelet",
+    "quaiChatelet": "STIF:StopPoint:Q:21966:",
+    "quaiRosny": "STIF:StopPoint:Q:21966:",
+    "correspondances": ["1", "4", "7", "14", "RER A", "RER B", "RER D"],
+    "sorties": [
+      "1 — Place du Châtelet",
+      "2 — Théâtre de la Ville",
+      "10 — Rue de Rivoli"
+    ]
+  }
+}
