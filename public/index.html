@@ -3,88 +3,73 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Ligne 11 - Ecrans de quai</title>
+  <title>Ligne 11 — Informations voyageurs</title>
   <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/script.js">
+  <link rel="stylesheet" href="/server.js">
 </head>
 <body>
   <main class="page">
-    <header class="en-tete">
-      <div class="panneau-station">Porte des Lilas</div>
-      <div class="information-station">
-        <span>Station affichée</span>
-        <strong>Porte des Lilas</strong>
+    <header class="barre-haute">
+      <div class="marque"><span class="rond-ligne">11</span><span>Ligne 11</span></div>
+      <div class="selecteur">
+        <label for="station">Arrêt affiché</label>
+        <select id="station"><option>Chargement...</option></select>
       </div>
-      <div class="heure">
-        <span>Paris 20e</span>
-        <strong>09:03</strong>
-      </div>
+      <div class="heure"><span id="horloge">--:--</span></div>
     </header>
 
-    <section class="introduction">
-      <p>INFORMATION VOYAGEUR · LIGNE 11</p>
-      <h1>Prochains passages</h1>
+    <section class="identite-station">
+      <div>
+        <p class="sur-titre">Station sélectionnée</p>
+        <h1 id="nom-station">Hôtel de Ville</h1>
+      </div>
+      <span class="pastille-ligne"><span class="rond-ligne petit">11</span> Métro</span>
     </section>
 
-    <section class="ecrans">
+    <section class="ecrans" aria-label="Prochains passages">
       <article class="ecran">
-        <div class="titre-ecran">
-          <span class="fleche">←</span>
-          <span class="numero-ligne">11</span>
-          <h2>Châtelet</h2>
+        <div class="ecran-entete">
+          <div class="direction"><span class="fleche">←</span><div><span class="etiquette">Direction</span><h2>Châtelet</h2></div></div>
+          <span class="badge-direction">11</span>
         </div>
-
         <div class="horaires">
-          <div class="horaire">
-            <h3>Prochain</h3>
-            <strong>2 <small>min</small></strong>
-            <span>09:05</span>
-          </div>
+          <div class="horaire principal"><span class="libelle">Prochain</span><strong id="chatelet-prochain">-- <small>min</small></strong><span id="chatelet-heure-1">En attente</span></div>
           <div class="separation"></div>
-          <div class="horaire">
-            <h3>Suivant</h3>
-            <strong>6 <small>min</small></strong>
-            <span>09:09</span>
-          </div>
+          <div class="horaire"><span class="libelle">Suivant</span><strong id="chatelet-suivant">-- <small>min</small></strong><span id="chatelet-heure-2">En attente</span></div>
         </div>
-
-        <div class="bas-ecran">
-          <span>Quai ligne 11</span>
-          <span class="temps-reel"><i></i> Temps réel</span>
-        </div>
+        <div class="pied-ecran"><span>Quai direction Châtelet</span><span class="en-direct"><i></i><span id="etat">Connexion...</span></span></div>
       </article>
 
       <article class="ecran">
-        <div class="titre-ecran titre-droite">
-          <span class="numero-ligne">11</span>
-          <h2>Rosny–Bois-Perrier</h2>
-          <span class="fleche">→</span>
+        <div class="ecran-entete">
+          <div class="direction"><span class="fleche">→</span><div><span class="etiquette">Direction</span><h2>Rosny–Bois-Perrier</h2></div></div>
+          <span class="badge-direction">11</span>
         </div>
-
         <div class="horaires">
-          <div class="horaire">
-            <h3>Prochain</h3>
-            <strong>1 <small>min</small></strong>
-            <span>09:04</span>
-          </div>
+          <div class="horaire principal"><span class="libelle">Prochain</span><strong id="rosny-prochain">-- <small>min</small></strong><span id="rosny-heure-1">En attente</span></div>
           <div class="separation"></div>
-          <div class="horaire">
-            <h3>Suivant</h3>
-            <strong>4 <small>min</small></strong>
-            <span>09:07</span>
-          </div>
+          <div class="horaire"><span class="libelle">Suivant</span><strong id="rosny-suivant">-- <small>min</small></strong><span id="rosny-heure-2">En attente</span></div>
         </div>
-
-        <div class="bas-ecran">
-          <span>Quai ligne 11</span>
-          <span class="temps-reel"><i></i> Temps réel</span>
-        </div>
+        <div class="pied-ecran"><span>Quai direction Rosny</span><span class="en-direct"><i></i><span id="etat-2">Connexion...</span></span></div>
       </article>
     </section>
 
-    <footer>
-      <span>Données de démonstration · affichage statique</span>
-      <span>Projet étudiant HETIC, non affilié à la RATP ni à Île-de-France Mobilités</span>
-    </footer>
+    <section class="ecran-ligne" aria-label="Plan et trafic de la ligne 11">
+      <div class="ligne-entete"><div><span class="rond-ligne">11</span><div><span class="etiquette">Réseau RATP</span><h2>Plan de la ligne</h2></div></div><strong id="trafic-titre">Trafic normal</strong></div>
+      <div class="plan-ligne">
+        <div class="station-plan"><span>Châtelet</span><i></i></div>
+        <div class="station-plan station-visible"><span>Hôtel de Ville</span><i></i></div>
+        <div class="station-plan station-visible"><span>Rambuteau</span><i></i></div>
+        <div class="station-plan"><span>Arts et Métiers</span><i></i></div>
+        <div class="station-plan"><span>Mairie des Lilas</span><i></i></div>
+        <div class="station-plan"><span>Rosny–Bois-Perrier</span><i></i></div>
+      </div>
+      <div id="message-trafic" class="message-trafic normal">Aucune perturbation signalée sur la ligne 11.</div>
+    </section>
+
+    <footer><span id="message"><span>Projet étudiant HETIC, non affilié à la RATP ni à Île-de-France Mobilités</span><span>Projet étudiant — données temps réel PRIM</span></footer>
   </main>
+  <script src="/script.js"></script>
 </body>
 </html>
