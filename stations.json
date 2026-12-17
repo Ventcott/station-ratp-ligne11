@@ -4,6 +4,7 @@
     "quaiChatelet": "STIF:StopPoint:Q:463061:",
     "quaiRosny": "STIF:StopPoint:Q:21990:",
     "correspondances": ["1"],
+    "bus": ["67", "70", "72"],
     "sorties": [
       "1 — Place de l'Hôtel de Ville",
       "2 — Rue de Rivoli",
@@ -16,12 +17,12 @@
     "quaiChatelet": "STIF:StopPoint:Q:21992:",
     "quaiRosny": "STIF:StopPoint:Q:462945:",
     "correspondances": [],
+    "bus": ["29", "38", "75"],
     "sorties": [
       "1 — Centre Georges-Pompidou",
       "2 — Rue Rambuteau",
       "3 — Rue Geoffroy-l'Angevin",
       "4 — Rue du Grenier-Saint-Lazare"
     ]
-  
   }
 }

@@ -5,8 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Ligne 11 — Informations voyageurs</title>
   <link rel="stylesheet" href="/style.css">
-  <link rel="stylesheet" href="/script.js">
-  <link rel="stylesheet" href="/server.js">
 </head>
 <body>
   <main class="page">
@@ -68,7 +66,68 @@
       <div id="message-trafic" class="message-trafic normal">Aucune perturbation signalée sur la ligne 11.</div>
     </section>
 
-    <footer><span id="message"><span>Projet étudiant HETIC, non affilié à la RATP ni à Île-de-France Mobilités</span><span>Projet étudiant — données temps réel PRIM</span></footer>
+    <!-- Écran 4 : Station -->
+    <section class="ecran-station" aria-label="Informations de la station">
+      <div class="station-entete">
+        <div class="station-titre">
+          <span class="rond-ligne">11</span>
+          <h2 id="station-ecran-nom">Hôtel de Ville</h2>
+        </div>
+      </div>
+
+      <div class="station-corps">
+        <div class="station-correspondances">
+          <span class="label-correspondances">Correspondances :</span>
+          <div class="groupes-correspondances">
+            <div id="liste-correspondances" class="ligne-badges">
+              <span class="badge-mode badge-m">M</span>
+              <span class="pastille-metro m1">1</span>
+            </div>
+            <div id="liste-bus" class="ligne-badges">
+              <span class="badge-mode badge-bus">BUS</span>
+              <span class="pastille-bus bus-67">67</span>
+              <span class="pastille-bus bus-70">70</span>
+              <span class="pastille-bus bus-72">72</span>
+            </div>
+          </div>
+        </div>
+
+        <div id="liste-sorties" class="liste-sorties">
+          <div class="sortie-barre">
+            <div class="sortie-gauche">
+              <span class="sortie-numero">5</span>
+              <span class="sortie-icone">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <circle cx="8" cy="5" r="2" fill="currentColor" stroke="none"></circle>
+                  <line x1="8" y1="7" x2="7" y2="12"></line>
+                  <line x1="7" y1="9" x2="11" y2="8"></line>
+                  <line x1="7" y1="12" x2="5" y2="16"></line>
+                  <line x1="7" y1="12" x2="10" y2="16"></line>
+                  <polyline points="3,20 8,20 8,16 13,16 13,12 18,12"></polyline>
+                </svg>
+              </span>
+              <span class="sortie-separateur"></span>
+              <span class="sortie-nom">Hôtel de Ville</span>
+            </div>
+            <span class="barre-fleche" aria-hidden="true">→</span>
+          </div>
+        </div>
+
+        <div class="services-barre">
+          <div class="services-gauche">
+            <span class="icone-info" aria-hidden="true">i</span>
+            <strong>Services</strong>
+          </div>
+          <span class="barre-fleche" aria-hidden="true">→</span>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <span id="message"></span>
+      <span>Projet étudiant HETIC, non affilié à la RATP ni à Île-de-France Mobilités</span>
+      <span>Projet étudiant — données temps réel PRIM</span>
+    </footer>
   </main>
   <script src="/script.js"></script>
 </body>

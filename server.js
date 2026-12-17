@@ -6,10 +6,8 @@ const app = express();
 const PORT = process.env.PORT || 3000;
 const LIGNE_11 = 'STIF:Line::C01381:';
 
-// Permet d'afficher les pages HTML, CSS et JS placées dans le dossier "public"
 app.use(express.static('public'));
 
-// Petite mémoire de 15 secondes pour économiser le quota de 1 000 requêtes par jour
 const cache = {};
 
 async function demanderAPrim(url) {
@@ -23,7 +21,6 @@ async function demanderAPrim(url) {
     headers: { apikey: process.env.PRIM_API_KEY }
   });
 
-  // Si PRIM refuse l'accès ou renvoie une erreur, on l'affiche dans le terminal sans faire planter le serveur
   if (!reponse.ok) {
     console.log('PRIM a répondu avec le code :', reponse.status, 'sur', url);
     return null;
@@ -39,7 +36,6 @@ async function demanderAPrim(url) {
   return donnees;
 }
 
-// Fonction qui récupère et trie les prochains trains d'un quai
 async function lireQuai(idQuai) {
   const url = 'https://prim.iledefrance-mobilites.fr/marketplace/stop-monitoring?MonitoringRef=' + idQuai;
   const data = await demanderAPrim(url);
@@ -65,7 +61,6 @@ async function lireQuai(idQuai) {
       continue;
     }
 
-    // Calcul du temps d'attente en minutes
     const timestamp = new Date(heurePassage).getTime();
     const differenceMs = timestamp - maintenant;
     let minutes = Math.round(differenceMs / 60000);
@@ -74,7 +69,6 @@ async function lireQuai(idQuai) {
       minutes = 0;
     }
 
-    // On ignore les trains déjà partis depuis plus de 30 secondes
     if (differenceMs > -30000) {
       listeTrains.push({
         direction: direction,
@@ -85,7 +79,6 @@ async function lireQuai(idQuai) {
     }
   }
 
-  // On trie les trains du plus proche au plus lointain
   listeTrains.sort(function (trainA, trainB) {
     return trainA.timestamp - trainB.timestamp;
   });
@@ -93,12 +86,10 @@ async function lireQuai(idQuai) {
   return listeTrains;
 }
 
-// Route 1 : renvoie la liste des stations enregistrées
 app.get('/api/stations', function (req, res) {
   res.json(stations);
 });
 
-// Route 2 : renvoie les prochains trains des 2 quais d'une station
 app.get('/api/passages', async function (req, res) {
   const nomStation = req.query.station || 'hotel-de-ville';
   const station = stations[nomStation];
@@ -115,6 +106,7 @@ app.get('/api/passages', async function (req, res) {
       station: station.nom,
       correspondances: station.correspondances,
       sorties: station.sorties,
+      bus: station.bus || [],
       directionChatelet: trainsChatelet,
       directionRosny: trainsRosny
     });
@@ -124,7 +116,6 @@ app.get('/api/passages', async function (req, res) {
   }
 });
 
-// Route 3 : renvoie les perturbations de la ligne 11
 app.get('/api/trafic', async function (req, res) {
   try {
     const url = 'https://prim.iledefrance-mobilites.fr/marketplace/general-message?LineRef=STIF%3ALine%3A%3AC01381%3A';

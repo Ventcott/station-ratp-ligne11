@@ -120,18 +120,22 @@ select {
   gap: 22px;
 }
 .ecran,
-.ecran-ligne {
+.ecran-ligne,
+.ecran-station {
   overflow: hidden;
   background: var(--papier);
   border: 1px solid var(--bord);
   box-shadow: 0 3px 0 rgba(123, 100, 64, 0.25);
+}
+.ecran {
+  border-top: 8px solid var(--brun);
 }
 .ecran-entete {
   display: flex;
   align-items: center;
   justify-content: space-between;
   padding: 18px 22px;
-  background: #eee8e3;
+  background: var(--papier);
   border-bottom: 1px solid var(--bord);
 }
 .direction {
@@ -147,6 +151,7 @@ select {
 }
 .ecran h2 {
   margin: 3px 0 0;
+  color: var(--bleu);
   font-size: clamp(22px, 3vw, 36px);
   line-height: 1;
 }
@@ -163,41 +168,59 @@ select {
 }
 .horaires {
   display: grid;
-  grid-template-columns: 1fr 1px 1fr;
-  align-items: center;
-  min-height: 195px;
-  padding: 22px 18px;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  align-items: stretch;
+  min-height: 210px;
+  padding: 24px 22px;
+  background: #eef0f7;
 }
 .horaire {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 5px;
-  color: var(--gris);
+  justify-content: center;
+  gap: 10px;
+  padding: 22px 14px;
+  background: var(--papier);
+  border: 2px solid #cbd3e6;
+  border-radius: 10px;
+  color: var(--bleu);
+}
+.horaire.principal {
+  background: var(--bleu);
+  border-color: var(--bleu);
+  color: #fff;
 }
 .libelle {
-  color: var(--encre);
-  font-size: 14px;
+  color: var(--bleu);
+  font-size: 20px;
   font-weight: 700;
+}
+.horaire.principal .libelle {
+  color: #fff;
 }
 .horaire strong {
   color: var(--bleu);
-  font-size: clamp(45px, 7vw, 78px);
+  font-size: clamp(45px, 6vw, 76px);
   line-height: 1;
+  white-space: nowrap;
 }
 .horaire strong small {
-  font-size: 25%;
+  font-size: 42%;
 }
 .horaire span:last-child {
   font-size: 12px;
+  color: var(--gris);
+}
+.horaire.principal span:last-child {
+  color: rgba(255, 255, 255, 0.85);
 }
 .separation {
-  width: 1px;
-  height: 105px;
-  background: var(--bord);
+  display: none;
 }
 .principal strong {
-  color: var(--bleu-fonce);
+  color: #fff;
 }
 .pied-ecran {
   display: flex;
@@ -222,71 +245,116 @@ select {
 }
 .ecran-ligne {
   margin-top: 24px;
-  padding: 20px 24px 18px;
+  padding: 0;
+  border-top: 8px solid var(--brun);
+  background: #eef0f7;
 }
 .ligne-entete {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  padding-bottom: 17px;
+  padding: 16px 32px;
+  background: var(--papier);
   border-bottom: 1px solid var(--bord);
 }
 .ligne-entete > div {
   display: flex;
   align-items: center;
-  gap: 13px;
+  gap: 16px;
+}
+.ligne-entete .rond-ligne {
+  width: 48px;
+  height: 48px;
+  font-size: 26px;
 }
 .ligne-entete h2 {
-  margin: 3px 0 0;
-  font-size: clamp(24px, 4vw, 40px);
+  margin: 2px 0 0;
+  color: var(--bleu);
+  font-size: clamp(24px, 3.6vw, 40px);
+  font-weight: 800;
+  line-height: 1.05;
 }
 .ligne-entete > strong {
-  padding: 7px 11px;
+  padding: 7px 12px;
   color: #3d6d2a;
   background: #e6f1d4;
   font-size: 14px;
+  border-radius: 4px;
 }
 .plan-ligne {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   justify-content: space-between;
-  gap: 7px;
-  margin: 42px 8px 28px;
-  padding-top: 7px;
-  border-top: 7px solid var(--jaune);
+  gap: 0;
+  margin: 0;
+  padding: 74px 32px 36px;
+  background: #eef0f7;
 }
 .station-plan {
   position: relative;
+  flex: 1;
   display: flex;
   flex-direction: column;
   align-items: center;
-  width: 16%;
-  min-height: 61px;
-  padding-top: 30px;
+  justify-content: center;
+  min-height: 28px;
+  padding: 0;
   text-align: center;
+}
+/* Trait brun qui passe au milieu des ronds */
+.station-plan::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  height: 6px;
+  background: var(--brun);
+  transform: translateY(-50%);
+}
+.station-plan:first-child::before {
+  left: 50%;
+}
+.station-plan:last-child::before {
+  right: 50%;
 }
 .station-plan span {
   position: absolute;
-  top: -27px;
+  bottom: calc(100% + 12px);
   left: 50%;
-  width: 130px;
   transform: translateX(-50%);
-  color: var(--encre);
-  font-size: 11px;
+  color: var(--bleu);
+  font-size: 14px;
   line-height: 1.15;
+  white-space: nowrap;
 }
 .station-plan i {
-  width: 18px;
-  height: 18px;
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 20px;
+  height: 20px;
   border: 4px solid var(--brun);
   border-radius: 50%;
   background: #fff;
 }
+/* Terminus (Châtelet et Rosny–Bois-Perrier) */
+.station-plan:first-child span,
+.station-plan:last-child span {
+  padding: 4px 10px;
+  background: var(--bleu);
+  color: #fff;
+  font-weight: 700;
+}
+.station-plan:first-child i,
+.station-plan:last-child i {
+  border-color: var(--bleu);
+}
+/* Stations affichées (Hôtel de Ville et Rambuteau) */
 .station-visible i {
   width: 24px;
   height: 24px;
-  margin-top: -3px;
   border-color: var(--bleu);
   background: var(--jaune);
 }
@@ -294,15 +362,237 @@ select {
   font-weight: 800;
 }
 .message-trafic {
-  padding: 12px 15px;
+  margin: 0 24px 20px;
+  padding: 12px 16px;
   color: #59480b;
   background: #f9edb8;
+  border: 1px solid #f0d878;
+  border-radius: 8px;
   font-size: 14px;
   font-weight: 700;
 }
 .message-trafic.perturbe {
   color: #6d2500;
   background: #ffd4aa;
+  border-color: #f0b070;
+}
+
+/* Écran 4 : Station */
+.ecran-station {
+  margin-top: 24px;
+  border-top: 8px solid var(--brun);
+}
+.station-entete {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 32px;
+  background: var(--papier);
+  border-bottom: 1px solid var(--bord);
+}
+.station-titre {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.station-titre .rond-ligne {
+  width: 48px;
+  height: 48px;
+  font-size: 26px;
+}
+.station-titre h2 {
+  margin: 0;
+  color: var(--bleu);
+  font-size: clamp(26px, 3.6vw, 42px);
+  font-weight: 800;
+  line-height: 1.05;
+}
+.station-corps {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 28px 40px 32px;
+  background: #eef0f7;
+}
+.station-correspondances {
+  display: flex;
+  align-items: flex-start;
+  gap: 22px;
+}
+.label-correspondances {
+  padding-top: 6px;
+  color: var(--bleu);
+  font-size: clamp(20px, 2.2vw, 26px);
+  font-weight: 700;
+  white-space: nowrap;
+}
+.groupes-correspondances {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.ligne-badges {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.badge-mode {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--papier);
+  color: var(--bleu);
+  font-weight: 800;
+  line-height: 1;
+}
+.badge-m {
+  width: 40px;
+  height: 40px;
+  border: 2.5px solid var(--bleu);
+  border-radius: 50%;
+  font-size: 22px;
+}
+.badge-bus {
+  height: 36px;
+  padding: 0 5px;
+  border-top: 2px solid var(--bleu);
+  border-bottom: 2px solid var(--bleu);
+  font-size: 16px;
+}
+.pastille-metro {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--bleu);
+  color: #fff;
+  font-size: 22px;
+  font-weight: 800;
+}
+.pastille-metro.m1 {
+  background: #ffce00;
+  color: #111;
+}
+.pastille-bus {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 46px;
+  height: 24px;
+  padding: 0 8px;
+  border-radius: 4px;
+  background: var(--bleu);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 800;
+}
+.pastille-bus.bus-67 {
+  background: #ec78a0;
+}
+.pastille-bus.bus-70 {
+  background: #8f2c76;
+}
+.pastille-bus.bus-72 {
+  background: #008e58;
+}
+.pastille-bus.bus-29 {
+  background: #82c8e6;
+  color: #111;
+}
+.pastille-bus.bus-38 {
+  background: #0055c8;
+  color: #fff;
+}
+.pastille-bus.bus-75 {
+  background: #ffbe00;
+  color: #111;
+}
+.liste-sorties {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.sortie-barre,
+.services-barre {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 24px;
+  border-radius: 10px;
+  color: #fff;
+  font-size: clamp(20px, 2.3vw, 26px);
+  font-weight: 700;
+}
+.sortie-barre {
+  background: var(--bleu);
+}
+.services-barre {
+  background: var(--vert);
+}
+.sortie-gauche,
+.services-gauche {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+}
+.sortie-numero,
+.sortie-icone {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 38px;
+  height: 38px;
+  border: 2px solid #fff;
+  border-radius: 4px;
+  color: #fff;
+}
+.sortie-numero {
+  font-size: 24px;
+  font-weight: 700;
+}
+.sortie-icone svg {
+  width: 26px;
+  height: 26px;
+}
+.sortie-separateur {
+  flex-shrink: 0;
+  width: 2px;
+  height: 32px;
+  background: #fff;
+}
+.sortie-nom {
+  line-height: 1.2;
+}
+.icone-info {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  border: 2.5px solid #fff;
+  border-radius: 50%;
+  font-family: Georgia, serif;
+  font-size: 23px;
+  font-weight: 700;
+  font-style: italic;
+}
+.barre-fleche {
+  flex-shrink: 0;
+  font-size: 30px;
+  line-height: 1;
+}
+.texte-vide {
+  margin: 0;
+  color: var(--gris);
+  font-size: 16px;
+  font-style: italic;
 }
 footer {
   display: flex;
@@ -329,10 +619,16 @@ footer {
   .plan-ligne {
     overflow-x: auto;
     justify-content: flex-start;
-    padding-bottom: 20px;
+    padding: 68px 28px 34px;
   }
   .station-plan {
-    min-width: 130px;
+    flex: 0 0 165px;
+  }
+  .station-entete {
+    padding: 15px 20px;
+  }
+  .station-corps {
+    padding: 22px 20px 26px;
   }
 }
 @media (max-width: 550px) {
@@ -362,20 +658,80 @@ footer {
   }
   .horaires {
     min-height: 170px;
-    padding: 18px 7px;
+    padding: 16px 12px;
+    gap: 12px;
+  }
+  .horaire {
+    padding: 16px 8px;
+  }
+  .libelle {
+    font-size: 16px;
   }
   .horaire strong {
-    font-size: 49px;
+    font-size: 42px;
   }
   .pied-ecran {
     flex-direction: column;
   }
   .ecran-ligne {
-    padding: 16px 12px;
+    padding: 0;
   }
   .ligne-entete {
     align-items: flex-start;
     flex-direction: column;
+    padding: 14px 14px;
+  }
+  .ligne-entete .rond-ligne {
+    width: 38px;
+    height: 38px;
+    font-size: 20px;
+  }
+  .message-trafic {
+    margin: 0 14px 16px;
+  }
+  .station-entete {
+    padding: 14px 14px;
+  }
+  .station-titre .rond-ligne {
+    width: 38px;
+    height: 38px;
+    font-size: 20px;
+  }
+  .station-corps {
+    padding: 18px 14px 22px;
+    gap: 16px;
+  }
+  .station-correspondances {
+    flex-direction: column;
+    gap: 10px;
+  }
+  .sortie-barre,
+  .services-barre {
+    padding: 12px 14px;
+    font-size: 18px;
+  }
+  .sortie-numero,
+  .sortie-icone {
+    width: 32px;
+    height: 32px;
+  }
+  .sortie-numero {
+    font-size: 19px;
+  }
+  .sortie-icone svg {
+    width: 22px;
+    height: 22px;
+  }
+  .sortie-separateur {
+    height: 26px;
+  }
+  .icone-info {
+    width: 30px;
+    height: 30px;
+    font-size: 19px;
+  }
+  .barre-fleche {
+    font-size: 24px;
   }
   footer {
     flex-direction: column;
