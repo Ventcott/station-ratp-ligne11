@@ -1,0 +1,305 @@
+/*
+  STYLE SIMPLE POUR LES ECRANS DE LA LIGNE 11
+  Les couleurs principales sont faciles à modifier ici.
+*/
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background: #080d42;
+  color: white;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.page {
+  min-height: 100vh;
+  padding: 40px 5%;
+  background: radial-gradient(circle at top, #25327f, #080d42 60%);
+}
+
+.en-tete,
+.introduction,
+.ecrans,
+footer {
+  max-width: 1400px;
+  margin: auto;
+}
+
+.en-tete {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.panneau-station {
+  padding: 10px 20px;
+  border: 4px solid white;
+  font-size: 28px;
+  font-weight: bold;
+}
+
+.choix-station {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.choix-station label {
+  color: #c8cbe3;
+  font-size: 12px;
+  font-weight: bold;
+  text-transform: uppercase;
+}
+
+select {
+  padding: 10px;
+  border: 2px solid white;
+  background: #121a63;
+  color: white;
+  font-size: 15px;
+}
+
+.heure {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.heure span {
+  color: #c8cbe3;
+  font-size: 13px;
+}
+
+.heure strong {
+  font-size: 21px;
+}
+
+.introduction {
+  padding: 95px 0 30px;
+}
+
+.introduction p {
+  margin: 0;
+  color: #ffe500;
+  font-size: 14px;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+
+.introduction h1 {
+  margin: 12px 0 0;
+  font-size: clamp(42px, 7vw, 88px);
+  letter-spacing: -5px;
+}
+
+.ecrans {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+
+.ecran {
+  overflow: hidden;
+  border: 5px solid #20254d;
+  background: #111755;
+  box-shadow: 0 14px 0 #05082b;
+}
+
+.titre-ecran {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  min-height: 110px;
+  padding: 20px 30px;
+  border-bottom: 2px solid #424878;
+}
+
+.titre-droite {
+  justify-content: space-between;
+}
+
+.fleche {
+  font-size: 75px;
+  font-weight: bold;
+  line-height: 0.6;
+}
+
+.numero-ligne {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 82px;
+  height: 82px;
+  border-radius: 50%;
+  background: #ffe500;
+  color: #111;
+  font-size: 48px;
+  font-weight: bold;
+}
+
+.titre-ecran h2 {
+  margin: 0;
+  font-size: clamp(27px, 4vw, 58px);
+  line-height: 1;
+}
+
+.horaires {
+  display: grid;
+  grid-template-columns: 1fr 2px 1fr;
+  align-items: center;
+  min-height: 285px;
+  padding: 30px;
+}
+
+.horaire {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+}
+
+.horaire h3 {
+  margin: 0;
+  font-size: 27px;
+}
+
+.horaire strong {
+  color: #ffe500;
+  font-size: clamp(50px, 7vw, 100px);
+  line-height: 1;
+}
+
+.horaire strong small {
+  font-size: 35%;
+}
+
+.horaire span {
+  color: #c8cbe3;
+}
+
+.separation {
+  height: 155px;
+  background: white;
+}
+
+.bas-ecran {
+  display: flex;
+  justify-content: space-between;
+  padding: 15px 22px;
+  border-top: 2px solid #424878;
+  color: #c8cbe3;
+  font-size: 13px;
+}
+
+.temps-reel {
+  color: #ffe500;
+  font-weight: bold;
+  text-transform: uppercase;
+}
+
+.temps-reel i {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 5px;
+  border-radius: 50%;
+  background: #ffe500;
+}
+
+footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  padding-top: 30px;
+  color: #c8cbe3;
+  font-size: 11px;
+}
+
+@media (max-width: 850px) {
+  .en-tete,
+  .introduction {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .choix-station {
+    width: 100%;
+  }
+
+  .ecrans {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 550px) {
+  .page {
+    padding: 20px 12px;
+  }
+
+  .panneau-station {
+    font-size: 22px;
+  }
+
+  .choix-station {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  select {
+    width: 100%;
+  }
+
+  .introduction {
+    padding-top: 60px;
+  }
+
+  .introduction h1 {
+    letter-spacing: -3px;
+  }
+
+  .titre-ecran {
+    gap: 10px;
+    padding: 15px 12px;
+  }
+
+  .fleche {
+    font-size: 46px;
+  }
+
+  .numero-ligne {
+    width: 58px;
+    height: 58px;
+    font-size: 32px;
+  }
+
+  .titre-ecran h2 {
+    font-size: 30px;
+  }
+
+  .horaires {
+    min-height: 220px;
+    padding: 18px 8px;
+  }
+
+  .horaire h3 {
+    font-size: 17px;
+  }
+
+  .horaire strong {
+    font-size: 54px;
+  }
+
+  .separation {
+    height: 110px;
+  }
+
+  footer {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
