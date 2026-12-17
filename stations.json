@@ -11,15 +11,17 @@
       "4 — Rue de Lobau"
     ]
   },
-  "chatelet": {
-    "nom": "Châtelet",
-    "quaiChatelet": "STIF:StopPoint:Q:21966:",
-    "quaiRosny": "STIF:StopPoint:Q:21966:",
-    "correspondances": ["1", "4", "7", "14", "RER A", "RER B", "RER D"],
+  "rambuteau": {
+    "nom": "Rambuteau",
+    "quaiChatelet": "STIF:StopPoint:Q:21992:",
+    "quaiRosny": "STIF:StopPoint:Q:462945:",
+    "correspondances": [],
     "sorties": [
-      "1 — Place du Châtelet",
-      "2 — Théâtre de la Ville",
-      "10 — Rue de Rivoli"
+      "1 — Centre Georges-Pompidou",
+      "2 — Rue Rambuteau",
+      "3 — Rue Geoffroy-l'Angevin",
+      "4 — Rue du Grenier-Saint-Lazare"
     ]
+  
   }
 }
